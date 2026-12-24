@@ -2,7 +2,7 @@
 @use '@angular/material' as mat;
 
 html {
-  color-scheme: light dark;
+  color-scheme: dark;
   @include mat.theme((
     color: mat.$azure-palette,
     density: 0
