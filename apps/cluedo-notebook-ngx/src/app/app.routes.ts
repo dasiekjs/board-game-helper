@@ -7,6 +7,10 @@ import {Notebook} from "./pages/notebook/notebook";
 import {cluedoStore} from "./+state/store";
 import {getGameDefinitionUrl} from "./utils/get-game-definition-url";
 import {GameDefinition} from "./models/game-definition";
+import {GameSelector} from "./pages/game-selector/game-selector";
+import {JuniorNotebook} from "./pages/junior-notebook/junior-notebook";
+import {juniorStore} from "./+state/junior-store";
+import {JuniorGameDefinition} from "./models/junior-game-definition";
 
 export const appRoutes: Route[] = [
   {
@@ -15,9 +19,23 @@ export const appRoutes: Route[] = [
     children: [
       {
         path: '',
-        // component: GameSelector,
-        redirectTo: '/classic',
+        component: GameSelector,
         pathMatch: 'full'
+      },
+      {
+        path: 'junior',
+        component: JuniorNotebook,
+        resolve: {
+          gameDefinition: () => {
+            const httpClient = inject(HttpClient);
+            const store = inject(juniorStore);
+
+            return httpClient.get<JuniorGameDefinition>(getGameDefinitionUrl('junior'))
+              .pipe(
+                tap((definition) => store.loadDefinition(definition))
+              );
+          }
+        }
       },
       {
         path: ':gameDefinition',

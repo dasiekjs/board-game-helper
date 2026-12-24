@@ -1,0 +1,32 @@
+<div class="application-title px-4 py-2 flex items-center">
+  <h2 class="text-xl font-bold flex items-center gap-2 py-2">
+    <svg lucideSearchAlert color="#990000"></svg>
+    <span>Case Notebook</span>
+  </h2>
+</div>
+<div class="px-4 py-2">
+  <p class="text-gray-400 mb-4">{{ 'game-selector.title' | transloco }}</p>
+  <div class="game-tiles">
+    @for (game of games; track game.id) {
+      <a class="game-tile" [routerLink]="game.path">
+        <span class="game-tile-icon">
+          @switch (game.id) {
+            @case ('classic') {
+              <svg lucideSword color="#990000" [size]="40"></svg>
+            }
+            @case ('junior') {
+              <svg lucideFlaskConical color="#990000" [size]="40"></svg>
+            }
+          }
+        </span>
+        <span class="game-tile-title">{{ game.title | transloco }}</span>
+        @if (game.subtitle) {
+          <span class="game-tile-subtitle">{{ game.subtitle | transloco }}</span>
+        }
+      </a>
+    }
+  </div>
+</div>
+<div class="application-footer fixed bottom-0 w-full p-2">
+  <p class="text-sm text-gray-500">v.{{ version }}</p>
+</div>
