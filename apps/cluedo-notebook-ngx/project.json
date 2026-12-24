@@ -8,7 +8,9 @@
   "targets": {
     "build": {
       "executor": "@nx/angular:application",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/apps/cluedo-notebook-ngx",
         "browser": "apps/cluedo-notebook-ngx/src/main.ts",
@@ -69,9 +71,11 @@
     },
     "test": {
       "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
+      "outputs": [
+        "{options.reportsDirectory}"
+      ],
       "options": {
-        "reportsDirectory": "../../coverage/apps/cluedo-notebook-ngx"
+        "reportsDirectory": "{projectRoot}/../../coverage/apps/cluedo-notebook-ngx"
       }
     },
     "serve-static": {
