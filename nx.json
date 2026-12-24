@@ -17,10 +17,6 @@
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
     },
-    "@nx/vitest:test": {
-      "cache": true,
-      "inputs": ["default", "^production"]
-    },
     "@nx/angular:webpack-browser": {
       "cache": true,
       "dependsOn": ["^build"],
@@ -55,6 +51,17 @@
       "options": {
         "targetName": "lint"
       }
+    },
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testMode": "run",
+        "cwd": "workspaceRoot",
+        "testTargetName": "test"
+      }
     }
-  ]
+  ],
+  "affected": {
+    "legacy": true
+  }
 }
