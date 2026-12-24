@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@reference 'tailwindcss';
 
 .table-row-header {
   @apply py-2 font-medium text-xl text-left sticky left-0;

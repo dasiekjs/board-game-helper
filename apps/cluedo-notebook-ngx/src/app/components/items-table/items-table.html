@@ -19,13 +19,13 @@
             <div class="selected-icon">
               @switch (selectedStatus) {
                 @case ('have') {
-                  <lucide-angular [img]="xIcon"/>
+                  <svg lucideX></svg>
                 }
                 @case ('may-have') {
-                  <lucide-angular [img]="questionMarkIcon"/>
+                  <svg lucideCircleQuestionMark></svg>
                 }
                 @default {
-                  <lucide-angular [img]="dotIcon" color="#990000"/>
+                  <svg lucideDot color="#990000"></svg>
                 }
               }
             </div>
