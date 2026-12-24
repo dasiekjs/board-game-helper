@@ -11,7 +11,7 @@ import {ConfirmDialog, ConfirmDialogData} from '../confirm-dialog/confirm-dialog
   imports: [MatIconButton, LucideArrowLeft, TranslocoPipe],
   template: `
     <button matIconButton type="button" (click)="goBack()" [attr.aria-label]="'actions.back.label' | transloco">
-      <svg lucideArrowLeft color="#990000"></svg>
+      <svg lucideArrowLeft color="var(--clu-accent)"></svg>
     </button>
   `,
   changeDetection: ChangeDetectionStrategy.Eager,

@@ -9,12 +9,12 @@
 }
 
 .items-table td {
-  @apply px-4 py-3 mx-2 bg-[#211214];
+  @apply px-4 py-3 mx-2 bg-[var(--clu-row)];
   border: 2px solid #121212;
 }
 
 .items-table tr:hover td {
-  @apply bg-[#312224];
+  @apply bg-[var(--clu-row-hover)];
 }
 
 .items-table tr.marked .items-table-row-label {

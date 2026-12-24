@@ -1,18 +1,18 @@
 <div class="application-title px-4 py-2 flex items-center justify-between">
   <h2 class="text-xl font-bold flex items-center gap-2 py-2">
     <clu-back-button/>
-    <svg lucideSearchAlert color="#990000"></svg>
+    <svg lucideSearchAlert color="var(--clu-accent)"></svg>
     <span>Case Notebook</span>
   </h2>
   <div class="flex gap-2">
     <button matIconButton (click)="resetWithoutPlayers()">
-      <svg lucideRefreshCcwDot color="#990000"></svg>
+      <svg lucideRefreshCcwDot color="var(--clu-accent)"></svg>
     </button>
     <button matIconButton (click)="reset()">
-      <svg lucideRotateCcw color="#990000"></svg>
+      <svg lucideRotateCcw color="var(--clu-accent)"></svg>
     </button>
       <button matIconButton (click)="addPlayer()" [disabled]="!canAddMorePlayer()">
-        <svg lucideUserPlus color="#990000"></svg>
+        <svg lucideUserPlus color="var(--clu-accent)"></svg>
       </button>
   </div>
 </div>

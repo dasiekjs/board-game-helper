@@ -1,6 +1,6 @@
 <div class="application-title px-4 py-2 flex items-center">
   <h2 class="text-xl font-bold flex items-center gap-2 py-2">
-    <svg lucideSearchAlert color="#990000"></svg>
+    <svg lucideSearchAlert color="var(--clu-accent)"></svg>
     <span>Case Notebook</span>
   </h2>
 </div>
@@ -8,14 +8,14 @@
   <p class="text-gray-400 mb-4">{{ 'game-selector.title' | transloco }}</p>
   <div class="game-tiles">
     @for (game of games; track game.id) {
-      <a class="game-tile" [routerLink]="game.path">
+      <a class="game-tile" [class.theme-junior]="game.id === 'junior'" [routerLink]="game.path">
         <span class="game-tile-icon">
           @switch (game.id) {
             @case ('classic') {
-              <svg lucideSword color="#990000" [size]="40"></svg>
+              <svg lucideSword color="var(--clu-accent)" [size]="40"></svg>
             }
             @case ('junior') {
-              <svg lucideFlaskConical color="#990000" [size]="40"></svg>
+              <svg lucideFlaskConical color="var(--clu-accent)" [size]="40"></svg>
             }
           }
         </span>

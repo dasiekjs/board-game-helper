@@ -6,11 +6,11 @@
 }
 
 .items-table td {
-  @apply px-4 py-3 mx-2 bg-[#211214];
+  @apply px-4 py-3 mx-2 bg-[var(--clu-row)];
   border: 2px solid #121212;
 }
 .items-table td:not(.items-table-row-label) {
-  @apply hover:bg-[#312224] cursor-pointer ;
+  @apply hover:bg-[var(--clu-row-hover)] cursor-pointer ;
 }
 .items-table td div.selected-icon {
   @apply flex justify-center;

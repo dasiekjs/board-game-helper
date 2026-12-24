@@ -6,13 +6,13 @@
 
 .game-tile {
   @apply flex flex-col items-center justify-center gap-2 text-center min-h-40 px-6 py-8 rounded-2xl
-    bg-[#211214] cursor-pointer transition-colors;
-  border: 2px solid #990000;
+    bg-[var(--clu-row)] cursor-pointer transition-colors;
+  border: 2px solid var(--clu-accent);
 }
 
 .game-tile:hover,
 .game-tile:focus-visible {
-  @apply bg-[#312224];
+  @apply bg-[var(--clu-row-hover)];
 }
 
 .game-tile-title {

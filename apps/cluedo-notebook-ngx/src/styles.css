@@ -2,6 +2,17 @@
 @source "../src/**/*.{html,ts,css}";
 /* You can add global styles to this file, and also import other style files */
 
+:root {
+  --clu-accent: #990000;
+  --clu-row: #211214;
+  --clu-row-hover: #312224;
+}
+
+.theme-junior {
+  --clu-accent: #2DD4BF;
+  --clu-row: #10211F;
+  --clu-row-hover: #1A3330;
+}
 
 body {
   @apply bg-[#121212] text-[#E0E0E0];

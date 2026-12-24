@@ -4,7 +4,7 @@
 .input-player-name {
   @include mat.form-field-overrides((
     outlined-focus-label-text-color: #E0E0E0,
-    outlined-focus-outline-color: #990000,
+    outlined-focus-outline-color: var(--clu-accent),
   ));
 }
 .add-player-button {

@@ -21,6 +21,7 @@ import {BackButton} from '../../components/back-button/back-button';
     JuniorItemsTable,
     BackButton,
   ],
+  host: {class: 'theme-junior'},
   templateUrl: './junior-notebook.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../notebook/notebook.scss', '../notebook/notebook.css'],
