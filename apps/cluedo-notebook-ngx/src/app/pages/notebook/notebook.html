@@ -1,17 +1,17 @@
 <div class="application-title px-4 py-2 flex items-center justify-between">
   <h2 class="text-xl font-bold flex items-center gap-2 py-2">
-    <lucide-angular [img]="SearchAlertIcon" color="#990000"/>
+    <svg lucideSearchAlert color="#990000"></svg>
     <span>Case Notebook</span>
   </h2>
   <div class="flex gap-2">
     <button matIconButton (click)="resetWithoutPlayers()">
-      <lucide-angular [img]="ResetWithoutPlayers" color="#990000"/>
+      <svg lucideRefreshCcwDot color="#990000"></svg>
     </button>
     <button matIconButton (click)="reset()">
-      <lucide-angular [img]="Reset" color="#990000"/>
+      <svg lucideRotateCcw color="#990000"></svg>
     </button>
       <button matIconButton (click)="addPlayer()" [disabled]="!canAddMorePlayer()">
-        <lucide-angular [img]="UserPlus" color="#990000"/>
+        <svg lucideUserPlus color="#990000"></svg>
       </button>
   </div>
 </div>
@@ -52,7 +52,7 @@
 </mat-tab-group>
 <div class="preview-data fixed bottom-10 right-5">
   <button mat-flat-button (click)="previewData()">
-    <lucide-angular [img]="UserRoundSearch" color="white"/>
+    <svg lucideUserRoundSearch color="white"></svg>
   </button>
 </div>
 <div class="application-footer fixed bottom-0 w-full p-2">

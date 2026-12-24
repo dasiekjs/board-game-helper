@@ -24,6 +24,9 @@ export default [
           style: 'kebab-case',
         },
       ],
+      // Angular 22 migration set ChangeDetectionStrategy.Eager to keep the
+      // pre-v22 behaviour. Remove this once components are moved to OnPush.
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
     },
   },
   {

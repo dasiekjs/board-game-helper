@@ -1,7 +1,7 @@
-import {Component, computed, inject} from '@angular/core';
+import {Component, computed, inject, ChangeDetectionStrategy} from '@angular/core';
 import { cluedoStore } from "../../+state/store";
 import {TranslocoPipe} from "@jsverse/transloco";
-import {CircleQuestionMarkIcon, DotIcon, LucideAngularModule, XIcon} from "lucide-angular";
+import {LucideX, LucideCircleQuestionMark, LucideDot} from "@lucide/angular";
 import {MatIconButton} from "@angular/material/button";
 import {MatBottomSheetRef} from "@angular/material/bottom-sheet";
 
@@ -9,10 +9,13 @@ import {MatBottomSheetRef} from "@angular/material/bottom-sheet";
   selector: 'clu-preview-data',
   imports: [
     TranslocoPipe,
-    LucideAngularModule,
+    LucideX,
+    LucideCircleQuestionMark,
+    LucideDot,
     MatIconButton
   ],
   templateUrl: './preview-data.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './preview-data.css',
 })
 export class PreviewData {
@@ -27,9 +30,6 @@ export class PreviewData {
   protected suspects = computed(() => this.summary().groups.suspectsGroup);
   protected rooms = computed(() => this.summary().groups.roomsGroup);
   protected items = computed(() => this.summary().groups.itemsGroup);
-  protected readonly questionMarkIcon = CircleQuestionMarkIcon;
-  protected readonly dotIcon = DotIcon;
-  protected readonly xIcon = XIcon;
 
   protected close() {
     this.bottomSheetRef.dismiss();

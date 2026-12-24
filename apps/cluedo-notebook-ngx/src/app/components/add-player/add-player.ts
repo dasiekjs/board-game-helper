@@ -1,4 +1,4 @@
-import {Component, inject, signal} from '@angular/core';
+import {Component, inject, signal, ChangeDetectionStrategy} from '@angular/core';
 import {
   MatDialogActions,
   MatDialogClose,
@@ -9,7 +9,6 @@ import {
 import {MatFormField, MatInput, MatLabel} from "@angular/material/input";
 import {FormsModule} from "@angular/forms";
 import {MatButton} from "@angular/material/button";
-import {LucideAngularModule} from "lucide-angular";
 import {TranslocoPipe} from "@jsverse/transloco";
 
 @Component({
@@ -24,10 +23,10 @@ import {TranslocoPipe} from "@jsverse/transloco";
     MatDialogActions,
     MatButton,
     MatDialogClose,
-    LucideAngularModule,
     TranslocoPipe
   ],
   templateUrl: './add-player.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './add-player.scss',
 })
 export class AddPlayer {

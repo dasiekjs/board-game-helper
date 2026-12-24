@@ -1,12 +1,7 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { cluedoStore } from '../../+state/store';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import {
-  LucideAngularModule, RefreshCcwDot,
-  RotateCcw,
-  SearchAlertIcon,
-  UserPlus, UserRoundSearch,
-} from 'lucide-angular';
+import {LucideSearchAlert, LucideRefreshCcwDot, LucideRotateCcw, LucideUserPlus, LucideUserRoundSearch} from "@lucide/angular";
 import { MatDialog } from '@angular/material/dialog';
 import { MatTab, MatTabGroup, MatTabLabel } from '@angular/material/tabs';
 import { ItemsTable } from '../../components/items-table/items-table';
@@ -19,7 +14,11 @@ import {PreviewData} from "../../components/preview-data/preview-data";
   selector: 'clu-dream-notebook',
   imports: [
     TranslocoPipe,
-    LucideAngularModule,
+    LucideSearchAlert,
+    LucideRefreshCcwDot,
+    LucideRotateCcw,
+    LucideUserPlus,
+    LucideUserRoundSearch,
     MatTabGroup,
     MatTab,
     MatTabLabel,
@@ -28,6 +27,7 @@ import {PreviewData} from "../../components/preview-data/preview-data";
     MatButton,
   ],
   templateUrl: './notebook.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./notebook.scss', './notebook.css'],
 })
 export class Notebook {
@@ -43,13 +43,6 @@ export class Notebook {
   protected rooms = this.store.rooms();
 
   protected canAddMorePlayer = computed(() => this.store.canAddMorePlayer());
-
-  protected readonly SearchAlertIcon = SearchAlertIcon;
-  protected readonly UserPlus = UserPlus;
-  protected readonly Reset = RotateCcw;
-  protected readonly UserRoundSearch = UserRoundSearch;
-  protected readonly ResetWithoutPlayers = RefreshCcwDot;
-
 
   protected readonly version = process.env.APP_VERSION;
 
