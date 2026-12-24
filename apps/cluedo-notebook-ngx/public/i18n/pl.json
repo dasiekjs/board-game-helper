@@ -1,6 +1,11 @@
 {
   "title": "Notatnik Cluedo",
   "description": "Notatnik do gry Cluedo z 2012 roku",
+  "page-titles": {
+    "game-selector": "Wybór gry",
+    "classic": "Wersja klasyczna",
+    "junior": "Junior – Zagadka z laboratorium przyrodniczego"
+  },
   "game-selector": {
     "title": "Wybierz wersję gry",
     "games": {

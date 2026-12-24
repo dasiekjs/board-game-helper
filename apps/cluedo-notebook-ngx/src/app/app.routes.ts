@@ -20,11 +20,13 @@ export const appRoutes: Route[] = [
       {
         path: '',
         component: GameSelector,
+        title: 'page-titles.game-selector',
         pathMatch: 'full'
       },
       {
         path: 'junior',
         component: JuniorNotebook,
+        title: 'page-titles.junior',
         resolve: {
           gameDefinition: () => {
             const httpClient = inject(HttpClient);
@@ -40,6 +42,7 @@ export const appRoutes: Route[] = [
       {
         path: ':gameDefinition',
         component: Notebook,
+        title: (route: ActivatedRouteSnapshot) => `page-titles.${route.params['gameDefinition']}`,
         resolve: {
           gameDefinition: (route: ActivatedRouteSnapshot) => {
             console.log(route.params['gameDefinition']);
