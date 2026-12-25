@@ -11,7 +11,7 @@
     </svg>
 
     <div class="text-center">
-      <h1 class="m-0 font-display text-[60px] leading-none font-semibold">{{ winner() }}</h1>
+      <h1 class="m-0 font-display text-[60px] leading-none font-semibold">@for (p of store.winners(); track p.name; let last = $last) {<sen-player-name [name]="p.name" />@if (!last) {<span> i </span>}}</h1>
       <p class="mt-1.5 mb-0 text-xl font-bold">{{ winnerSub() }}</p>
     </div>
 
@@ -20,7 +20,7 @@
         <li class="flex min-h-13.5 items-center gap-4 border-b-2 border-night">
           <span class="w-6 text-xl font-extrabold">{{ r.place }}</span>
           <span class="min-w-0 flex-1">
-            <span class="text-[22px] font-extrabold">{{ r.player.name }}</span>
+            <span class="text-[22px] font-extrabold"><sen-player-name [name]="r.player.name" /></span>
             @if (r.player.outRound) {
               <span class="text-[17px]"> odpada w rundzie {{ r.player.outRound }}</span>
             }

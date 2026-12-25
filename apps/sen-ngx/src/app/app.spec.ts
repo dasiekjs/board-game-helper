@@ -90,6 +90,30 @@ describe('App', () => {
     expect(el.textContent).toContain('58');
   });
 
+  it('should reset the game only after confirmation', async () => {
+    const {el, router, step} = await render();
+    const [first, second] = Array.from(el.querySelectorAll<HTMLInputElement>('input[maxlength="14"]'));
+    await step(() => {
+      type(first, 'Ania');
+      type(second, 'Marek');
+    });
+    await step(() => buttonByText(el, 'Gramy').click());
+
+    await step(() => buttonByText(el, 'Resetuj grę').click());
+    const dialog = el.querySelector('[role="alertdialog"]');
+    expect(dialog?.textContent).toContain('Resetować grę?');
+    expect(document.activeElement?.textContent?.trim()).toBe('Nie, gramy dalej');
+
+    await step(() => buttonByText(el, 'Nie, gramy dalej').click());
+    expect(el.querySelector('[role="alertdialog"]')).toBeNull();
+    expect(router.url).toBe('/runda');
+
+    await step(() => buttonByText(el, 'Resetuj grę').click());
+    await step(() => buttonByText(el, 'Tak, resetuj grę').click());
+    expect(router.url).toBe('/');
+    expect(el.querySelector<HTMLInputElement>('input[maxlength="14"]')?.value).toBe('');
+  });
+
   it('should redirect a route of another stage to the current one', async () => {
     const {router} = await render('/koniec');
     expect(router.url).toBe('/');

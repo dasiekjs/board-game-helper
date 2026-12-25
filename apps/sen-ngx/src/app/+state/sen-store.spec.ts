@@ -258,6 +258,23 @@ describe('senStore', () => {
     });
   });
 
+  it('should reset the whole game and go back to entering players', () => {
+    const store = TestBed.inject(senStore);
+    store.setLimit('50');
+    startWith('Ania', 'Marek');
+    store.deckEnd();
+    scoreRound(store, {0: '4', 1: '9'});
+    store.resetGame();
+    TestBed.tick();
+
+    expect(store.stage()).toBe('setup');
+    expect(store.players()).toEqual([]);
+    expect(store.names()).toEqual(['', '']);
+    expect(store.limit()).toBe(100);
+    expect(store.history()).toEqual([]);
+    expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) ?? '{}').players).toEqual([]);
+  });
+
   describe('saved game', () => {
     const saveGame = (game: object) => localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(game));
 

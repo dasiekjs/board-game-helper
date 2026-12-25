@@ -278,6 +278,10 @@ export const senStore = signalStore(
           startPoints: store.players().map(() => ''),
         });
       },
+      /** Throws the whole game away (players, scores, settings) and goes back to entering players. */
+      resetGame() {
+        goTo('setup', initialGame);
+      },
       restoreSavedGame() {
         const saved = store.savedGame();
         if (!saved) return;

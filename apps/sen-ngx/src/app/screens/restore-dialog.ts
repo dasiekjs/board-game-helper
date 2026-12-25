@@ -1,9 +1,11 @@
 import {afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, viewChild} from '@angular/core';
 import {senStore} from '../+state/sen-store';
+import {PlayerName} from '../components/player-name';
 import {SenGame} from '../+state/sen-state.model';
 
 @Component({
   selector: 'sen-restore-dialog',
+  imports: [PlayerName],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {class: 'fixed inset-0 z-20 flex flex-col justify-end bg-[rgba(6,14,23,0.74)]'},
   template: `
@@ -24,13 +26,15 @@ import {SenGame} from '../+state/sen-state.model';
           <ul class="m-0 flex list-none flex-col p-0">
             @for (p of players(); track p.name) {
               <li class="flex justify-between border-b border-dusk/30 py-1.5 text-lg">
-                <span [class.line-through]="p.out">{{ p.name }}</span>
+                <span [class.line-through]="p.out"><sen-player-name [name]="p.name" /></span>
                 <span class="font-extrabold tabular-nums">{{ p.total }}</span>
               </li>
             }
           </ul>
         } @else {
-          <p class="m-0 text-lg">{{ names() }}</p>
+          <p class="m-0 text-lg">
+            @for (name of names(); track $index; let last = $last) {<sen-player-name [name]="name" />@if (!last) {<span>, </span>}}
+          </p>
         }
       </div>
       <button
@@ -69,7 +73,7 @@ export class RestoreDialog {
       ? []
       : this.game().players.map((p) => ({name: p.name, total: p.total, out: p.outRound > 0})),
   );
-  protected readonly names = computed(() => this.game().names.map((n) => n.trim()).filter(Boolean).join(', '));
+  protected readonly names = computed(() => this.game().names.map((n) => n.trim()).filter(Boolean));
 
   constructor() {
     afterNextRender(() => this.restoreButton().nativeElement.focus());

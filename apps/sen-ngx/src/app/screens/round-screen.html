@@ -22,7 +22,7 @@
       >
         <span aria-hidden="true" class="absolute bottom-0 left-0 h-2 bg-moon" [style.width]="p.fill"></span>
         <span class="relative flex items-center justify-between gap-3">
-          <span class="text-2xl font-extrabold">{{ p.name }}</span>
+          <span class="text-2xl font-extrabold"><sen-player-name [name]="p.name" /></span>
           <span class="flex items-baseline gap-2.5">
             <span class="text-[17px] text-frost">{{ p.last }}</span>
             <span class="text-[32px] font-extrabold tabular-nums">{{ p.total }}</span>
@@ -37,7 +37,7 @@
       <h2 class="mt-0 mb-1 text-lg font-bold text-mist">Odpadli</h2>
       @for (p of store.outPlayers(); track p.name) {
         <div class="flex justify-between py-1.5 pr-5 text-mist">
-          <span class="line-through">{{ p.name }}</span>
+          <span class="line-through"><sen-player-name [name]="p.name" /></span>
           <span class="font-bold">{{ p.total }}</span>
         </div>
       }
@@ -52,6 +52,13 @@
     >
       Koniec kart
     </button>
+    <button
+      type="button"
+      (click)="confirmingReset.set(true)"
+      class="h-11 cursor-pointer rounded-xl border-2 border-night-muted text-[17px] font-bold text-mist hover:border-steel hover:text-frost"
+    >
+      Resetuj grę
+    </button>
     @if (store.canUndo()) {
       <button type="button" (click)="store.undoRound()" class="h-11 cursor-pointer text-[17px] font-medium text-mist underline">
         Popraw poprzednią rundę
@@ -61,3 +68,6 @@
 </main>
 
 <router-outlet />
+@if (confirmingReset()) {
+  <sen-reset-game-dialog (closed)="confirmingReset.set(false)" />
+}

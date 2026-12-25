@@ -1,8 +1,10 @@
 import {afterNextRender, ChangeDetectionStrategy, Component, ElementRef, inject, viewChild} from '@angular/core';
 import {senStore} from '../+state/sen-store';
+import {PlayerName} from '../components/player-name';
 
 @Component({
   selector: 'sen-wake-up-dialog',
+  imports: [PlayerName],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'fixed inset-0 z-10 flex flex-col justify-end bg-[rgba(6,14,23,0.74)]',
@@ -21,7 +23,7 @@ import {senStore} from '../+state/sen-store';
         <path d="M0 93 H342 V96 H0 Z" fill="#14283C"></path>
       </svg>
       <h2 id="wake-up-title" class="mt-1 mb-0 font-display text-[44px] leading-none font-semibold">Pobudka!</h2>
-      <p class="mt-0 mb-2 text-xl">Rundę kończy <strong>{{ store.callerName() }}</strong>. Zgadza się?</p>
+      <p class="mt-0 mb-2 text-xl">Rundę kończy <strong><sen-player-name [name]="store.callerName()" /></strong>. Zgadza się?</p>
       <button
         type="button"
         #confirmButton

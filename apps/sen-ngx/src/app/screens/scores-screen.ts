@@ -1,8 +1,10 @@
 import {ChangeDetectionStrategy, Component, computed, inject} from '@angular/core';
 import {senStore} from '../+state/sen-store';
+import {PlayerName} from '../components/player-name';
 
 @Component({
   selector: 'sen-scores-screen',
+  imports: [PlayerName],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './scores-screen.html',
 })
@@ -10,11 +12,6 @@ export class ScoresScreen {
   protected readonly store = inject(senStore);
 
   protected readonly title = computed(() => (this.store.callerName() ? 'Pobudka!' : 'Koniec kart'));
-  protected readonly subtitle = computed(() => {
-    const caller = this.store.callerName();
-    const round = `Runda ${this.store.round()}`;
-    return caller ? `${round}, woła ${caller}. Wpisz kruki.` : `${round}, nikt nie wołał. Wpisz kruki.`;
-  });
 
   protected readonly rows = computed(() =>
     this.store.scoreRows().map((r) => {

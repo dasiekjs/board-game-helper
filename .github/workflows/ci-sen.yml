@@ -1,0 +1,59 @@
+name: CI Sen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/sen-ngx/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'nx.json'
+      - 'tsconfig.base.json'
+      - 'eslint.config.mjs'
+      - 'vitest.config.ts'
+      - '.nvmrc'
+      - '.postcssrc.json'
+      - '.github/workflows/ci-sen.yml'
+  pull_request:
+    paths:
+      - 'apps/sen-ngx/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'nx.json'
+      - 'tsconfig.base.json'
+      - 'eslint.config.mjs'
+      - 'vitest.config.ts'
+      - '.nvmrc'
+      - '.postcssrc.json'
+      - '.github/workflows/ci-sen.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-test-build:
+    name: Lint, test & build (sen-ngx)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npx nx run sen-ngx:lint
+
+      - name: Test
+        run: npx nx run sen-ngx:test
+
+      - name: Build
+        run: npx nx run sen-ngx:build:production
