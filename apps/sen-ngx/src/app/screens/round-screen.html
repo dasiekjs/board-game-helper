@@ -1,0 +1,73 @@
+<main class="mx-auto box-border flex min-h-dvh max-w-[460px] flex-col gap-4.5 px-6 py-7">
+  <header class="flex items-start justify-between gap-4">
+    <div>
+      <h1 class="m-0 font-display text-[52px] leading-none font-semibold">Runda {{ store.round() }}</h1>
+      <p class="mt-1.5 mb-0 text-mist">Gramy do {{ store.limit() }}. Dotknij osoby, która woła „Pobudka!”</p>
+    </div>
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" class="flex-none">
+      <path d="M44 6 A28 28 0 1 0 58 44 A24 24 0 0 1 44 6 Z" fill="#F4D35E"></path>
+    </svg>
+  </header>
+
+  @if (store.news()) {
+    <p role="status" class="m-0 rounded-xl bg-moon px-4 py-3.5 font-bold text-night">{{ store.news() }}</p>
+  }
+
+  <div class="flex flex-col gap-3">
+    @for (p of players(); track p.index) {
+      <button
+        type="button"
+        (click)="store.callWakeUp(p.index)"
+        class="relative min-h-19 cursor-pointer overflow-hidden rounded-2xl border-2 border-steel bg-night-card px-5 text-left text-white hover:border-mist"
+      >
+        <span aria-hidden="true" class="absolute bottom-0 left-0 h-2 bg-moon" [style.width]="p.fill"></span>
+        <span class="relative flex items-center justify-between gap-3">
+          <span class="text-2xl font-extrabold"><sen-player-name [name]="p.name" /></span>
+          <span class="flex items-baseline gap-2.5">
+            <span class="text-[17px] text-frost">{{ p.last }}</span>
+            <span class="text-[32px] font-extrabold tabular-nums">{{ p.total }}</span>
+          </span>
+        </span>
+      </button>
+    }
+  </div>
+
+  @if (store.outPlayers().length) {
+    <section>
+      <h2 class="mt-0 mb-1 text-lg font-bold text-mist">Odpadli</h2>
+      @for (p of store.outPlayers(); track p.name) {
+        <div class="flex justify-between py-1.5 pr-5 text-mist">
+          <span class="line-through"><sen-player-name [name]="p.name" /></span>
+          <span class="font-bold">{{ p.total }}</span>
+        </div>
+      }
+    </section>
+  }
+
+  <div class="mt-auto flex flex-col gap-2">
+    <button
+      type="button"
+      (click)="store.deckEnd()"
+      class="h-16 cursor-pointer rounded-2xl border-2 border-moon text-[22px] font-extrabold text-moon hover:bg-moon/10"
+    >
+      Koniec kart
+    </button>
+    <button
+      type="button"
+      (click)="confirmingReset.set(true)"
+      class="h-11 cursor-pointer rounded-xl border-2 border-night-muted text-[17px] font-bold text-mist hover:border-steel hover:text-frost"
+    >
+      Resetuj grę
+    </button>
+    @if (store.canUndo()) {
+      <button type="button" (click)="store.undoRound()" class="h-11 cursor-pointer text-[17px] font-medium text-mist underline">
+        Popraw poprzednią rundę
+      </button>
+    }
+  </div>
+</main>
+
+<router-outlet />
+@if (confirmingReset()) {
+  <sen-reset-game-dialog (closed)="confirmingReset.set(false)" />
+}

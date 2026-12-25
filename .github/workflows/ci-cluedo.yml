@@ -1,0 +1,59 @@
+name: CI Cluedo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/cluedo-notebook-ngx/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'nx.json'
+      - 'tsconfig.base.json'
+      - 'eslint.config.mjs'
+      - 'vitest.config.ts'
+      - '.nvmrc'
+      - '.postcssrc.json'
+      - '.github/workflows/ci-cluedo.yml'
+  pull_request:
+    paths:
+      - 'apps/cluedo-notebook-ngx/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'nx.json'
+      - 'tsconfig.base.json'
+      - 'eslint.config.mjs'
+      - 'vitest.config.ts'
+      - '.nvmrc'
+      - '.postcssrc.json'
+      - '.github/workflows/ci-cluedo.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-test-build:
+    name: Lint, test & build (cluedo-notebook-ngx)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npx nx run cluedo-notebook-ngx:lint
+
+      - name: Test
+        run: npx nx run cluedo-notebook-ngx:test
+
+      - name: Build
+        run: npx nx run cluedo-notebook-ngx:build:production

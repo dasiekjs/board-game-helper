@@ -9,6 +9,7 @@ on:
         type: choice
         options:
           - cluedo-notebook-ngx
+          - sen-ngx
 jobs:
   prepare-and-build-application:
     runs-on: ubuntu-latest
