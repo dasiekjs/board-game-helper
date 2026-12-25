@@ -1,0 +1,45 @@
+<div class="min-h-dvh bg-moon text-night">
+  <main class="mx-auto box-border flex min-h-dvh max-w-[460px] flex-col gap-4.5 px-6 py-7">
+    <svg viewBox="0 0 342 190" aria-hidden="true" class="block h-auto w-full">
+      <circle cx="171" cy="104" r="80" fill="#FFF3BF"></circle>
+      <g fill="#14283C">
+        <path d="M100 92 C122 66 146 70 164 92 C182 62 212 58 238 78 C214 78 200 90 190 108 L204 126 L176 116 C158 122 146 116 142 104 C130 92 116 90 100 92 Z"></path>
+        <path d="M22 60 C34 46 46 48 54 60 C62 44 78 42 90 52 C78 53 70 60 64 71 C54 74 48 70 46 64 C38 58 30 58 22 60 Z"></path>
+        <path d="M262 44 C272 32 282 34 289 44 C296 30 309 28 319 37 C309 38 303 44 298 53 C289 56 284 52 282 47 C276 42 268 42 262 44 Z"></path>
+        <path d="M280 136 C288 127 296 128 302 136 C307 125 317 124 325 130 C317 131 312 136 308 143 C301 145 297 142 296 138 C291 134 285 134 280 136 Z"></path>
+      </g>
+    </svg>
+
+    <div class="text-center">
+      <h1 class="m-0 font-display text-[60px] leading-none font-semibold">{{ winner() }}</h1>
+      <p class="mt-1.5 mb-0 text-xl font-bold">{{ winnerSub() }}</p>
+    </div>
+
+    <ol class="m-0 flex list-none flex-col p-0">
+      @for (r of store.ranking(); track r.player.name) {
+        <li class="flex min-h-13.5 items-center gap-4 border-b-2 border-night">
+          <span class="w-6 text-xl font-extrabold">{{ r.place }}</span>
+          <span class="min-w-0 flex-1">
+            <span class="text-[22px] font-extrabold">{{ r.player.name }}</span>
+            @if (r.player.outRound) {
+              <span class="text-[17px]"> odpada w rundzie {{ r.player.outRound }}</span>
+            }
+          </span>
+          <span class="text-[26px] font-extrabold tabular-nums">{{ r.player.total }}</span>
+        </li>
+      }
+    </ol>
+
+    <div class="mt-auto flex flex-col gap-2">
+      <button type="button" (click)="store.rematch()" class="h-16 cursor-pointer rounded-2xl bg-night text-[22px] font-extrabold text-white">
+        Rewanż w tym składzie
+      </button>
+      <button type="button" (click)="store.changePlayers()" class="h-12 cursor-pointer text-lg font-bold text-night">
+        Zmień graczy
+      </button>
+      <button type="button" (click)="store.undoRound()" class="h-11 cursor-pointer text-[17px] font-medium text-night underline">
+        Popraw ostatnią rundę
+      </button>
+    </div>
+  </main>
+</div>

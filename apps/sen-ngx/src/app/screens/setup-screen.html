@@ -1,0 +1,153 @@
+<main class="mx-auto box-border flex min-h-dvh max-w-[460px] flex-col gap-3.5 px-6 pt-6 pb-7">
+  <svg viewBox="0 0 342 170" aria-hidden="true" class="block h-auto w-full">
+    <circle cx="214" cy="82" r="72" fill="#F4D35E"></circle>
+    <path d="M0 150 C70 138 150 146 210 138 C262 132 300 140 342 128 L342 134 C300 147 262 141 212 147 C150 155 70 148 0 160 Z" fill="#3F6780"></path>
+    <path d="M282 134 C290 118 300 112 316 108 L317 111 C304 117 296 123 290 134 Z" fill="#3F6780"></path>
+    <g transform="translate(142 50) scale(1.15)" fill="#0B1826">
+      <path d="M6 72 L40 48 C46 30 62 20 76 20 C80 11 92 9 98 17 L117 25 L99 29 C100 48 84 64 62 64 L42 63 Z"></path>
+      <path d="M60 62 L58 79 M71 61 L71 78" stroke="#0B1826" stroke-width="3"></path>
+      <circle cx="91" cy="19" r="2.2" fill="#F4D35E"></circle>
+    </g>
+    <circle cx="42" cy="38" r="2.5" fill="#EAF1F5"></circle>
+    <circle cx="98" cy="70" r="2" fill="#EAF1F5"></circle>
+    <circle cx="78" cy="18" r="1.5" fill="#EAF1F5"></circle>
+    <circle cx="318" cy="44" r="2.5" fill="#EAF1F5"></circle>
+  </svg>
+
+  <div>
+    <h1 class="m-0 font-display text-[52px] leading-none font-semibold">Licznik kruków</h1>
+    <p class="mt-1.5 mb-0 text-mist">Kto dziś śni? Od 2 do 5 graczy.</p>
+  </div>
+
+  <label class="flex min-h-11 cursor-pointer items-center justify-between gap-3">
+    <span>
+      <span class="block font-bold">Wznawiam grę</span>
+      <span class="block text-[16px] text-mist">Wpisz, ile kruków każdy już ma.</span>
+    </span>
+    <input type="checkbox" role="switch" [checked]="store.resuming()" (change)="store.toggleResuming()" class="peer sr-only" />
+    <span
+      aria-hidden="true"
+      class="relative h-8 w-14 flex-none rounded-full bg-night-muted transition-colors peer-checked:bg-moon peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-moon after:absolute after:top-1 after:left-1 after:size-6 after:rounded-full after:bg-frost after:transition-transform peer-checked:after:translate-x-6 peer-checked:after:bg-night motion-reduce:transition-none motion-reduce:after:transition-none"
+    ></span>
+  </label>
+
+  <div class="flex flex-col gap-2.5">
+    @if (store.resuming()) {
+      <div class="-mb-1 flex justify-end text-[15px] text-mist" [class.pr-14]="store.canRemovePlayer()" aria-hidden="true">
+        <span class="w-18 text-center">Punkty</span>
+      </div>
+    }
+    @for (name of store.names(); track $index; let i = $index) {
+      <div class="flex items-center gap-2">
+        <input
+          [attr.aria-label]="'Gracz ' + (i + 1)"
+          [placeholder]="'Gracz ' + (i + 1)"
+          [value]="name"
+          (input)="store.setName(i, $any($event.target).value)"
+          maxlength="14"
+          autocomplete="off"
+          class="h-13 min-w-0 flex-1 rounded-xl border-2 border-steel bg-night-deep px-4 text-xl font-bold text-white outline-none placeholder:text-mist/70 focus:border-moon"
+        />
+        @if (store.resuming()) {
+          <input
+            #pointsInput
+            type="text"
+            inputmode="numeric"
+            maxlength="3"
+            autocomplete="off"
+            placeholder="0"
+            [attr.aria-label]="'Punkty gracza ' + (name.trim() || i + 1)"
+            [value]="store.startPoints()[i] ?? ''"
+            (input)="onStartPoints(i, pointsInput)"
+            class="h-13 w-18 flex-none rounded-xl border-2 border-steel bg-night-deep text-center text-xl font-extrabold text-white tabular-nums outline-none placeholder:text-mist/70 focus:border-moon"
+          />
+        }
+        @if (store.canRemovePlayer()) {
+          <button
+            type="button"
+            (click)="store.removePlayer(i)"
+            [attr.aria-label]="'Usuń gracza ' + (i + 1)"
+            class="grid size-12 cursor-pointer place-items-center rounded-xl text-mist hover:text-frost"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M4 4 L16 16 M16 4 L4 16"></path>
+            </svg>
+          </button>
+        }
+      </div>
+    }
+    @if (store.canAddPlayer()) {
+      <button
+        type="button"
+        (click)="store.addPlayer()"
+        class="h-12 cursor-pointer rounded-xl border-2 border-dashed border-steel text-lg font-bold text-frost hover:border-mist"
+      >
+        Dodaj gracza
+      </button>
+    }
+  </div>
+
+  <div class="flex items-center justify-between gap-3">
+    <label for="limit" class="text-frost">Gramy do</label>
+    <div class="flex items-center gap-1">
+      <button
+        type="button"
+        (click)="store.stepLimit(-1)"
+        [disabled]="store.limit() !== 0 && store.limit() <= minLimit"
+        aria-label="Mniej punktów"
+        class="grid size-12 cursor-pointer place-items-center rounded-xl text-mist hover:text-frost disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M4 10 H16"></path>
+        </svg>
+      </button>
+      <input
+        #limitInput
+        id="limit"
+        type="text"
+        inputmode="numeric"
+        maxlength="3"
+        autocomplete="off"
+        [value]="store.limit() || ''"
+        (input)="onLimit(limitInput)"
+        (blur)="onLimitBlur(limitInput)"
+        aria-describedby="limit-unit"
+        class="h-13 w-20 rounded-xl border-2 border-steel bg-night-deep text-center text-2xl font-extrabold text-white tabular-nums outline-none focus:border-moon"
+      />
+      <button
+        type="button"
+        (click)="store.stepLimit(1)"
+        [disabled]="store.limit() >= maxLimit"
+        aria-label="Więcej punktów"
+        class="grid size-12 cursor-pointer place-items-center rounded-xl text-mist hover:text-frost disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M4 10 H16 M10 4 V16"></path>
+        </svg>
+      </button>
+      <span id="limit-unit" class="ml-1 text-mist">pkt</span>
+    </div>
+  </div>
+
+  <label class="flex min-h-11 cursor-pointer items-center gap-3">
+    <input
+      type="checkbox"
+      [checked]="store.penaltyOn()"
+      (change)="store.togglePenalty()"
+      class="m-0 size-6 flex-none accent-moon"
+    />
+    <span>Nietrafiona pobudka kosztuje +{{ penalty }}</span>
+  </label>
+
+  <div class="mt-auto flex flex-col gap-2">
+    <p class="m-0 min-h-6 text-center text-mist" aria-live="polite">{{ store.setupHint() }}</p>
+    <button
+      type="button"
+      (click)="store.startGame()"
+      [disabled]="!store.canStart()"
+      class="h-16 cursor-pointer rounded-2xl bg-moon text-2xl font-extrabold text-night disabled:cursor-not-allowed disabled:bg-night-muted disabled:text-mist-light"
+    >
+      Gramy
+    </button>
+  </div>
+</main>

@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@source "../src/**/*.{html,ts,css}";
+
+@theme {
+  --font-sans: "Alegreya Sans", sans-serif;
+  --font-display: "Grenze Gotisch", serif;
+
+  --color-night: #14283C;
+  --color-night-deep: #0E1E2E;
+  --color-night-card: #1D3950;
+  --color-night-muted: #2B4860;
+  --color-raven: #0B1826;
+  --color-steel: #5F8AA5;
+  --color-steel-dark: #4F7189;
+  --color-mist: #B9CEDB;
+  --color-mist-light: #C3D5E0;
+  --color-frost: #EAF1F5;
+  --color-moon: #F4D35E;
+  --color-moon-light: #FFF3BF;
+  --color-dawn: #CFE3EE;
+  --color-dawn-muted: #A9C3D2;
+  --color-dusk: #2F4A60;
+  --color-dusk-muted: #2A4459;
+  --color-sun: #FFB23E;
+  --color-paper: #F4F9FC;
+  --color-alert: #A12F12;
+}
+
+body {
+  @apply m-0 bg-night font-sans text-[18px] leading-[1.3] text-frost;
+  font-variant-numeric: lining-nums;
+}

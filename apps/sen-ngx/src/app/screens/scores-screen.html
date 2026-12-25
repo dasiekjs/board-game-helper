@@ -1,0 +1,56 @@
+<div class="min-h-dvh bg-dawn text-night">
+  <main class="mx-auto box-border flex min-h-dvh max-w-[460px] flex-col gap-4.5 px-6 py-7">
+    <header class="flex items-start justify-between gap-4">
+      <div>
+        <h1 class="m-0 font-display text-[52px] leading-none font-semibold">{{ title() }}</h1>
+        <p class="mt-1.5 mb-0 text-dusk">{{ subtitle() }}</p>
+      </div>
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" class="flex-none">
+        <circle cx="32" cy="32" r="17" fill="#FFB23E"></circle>
+        <path d="M32 3 V9 M32 55 V61 M3 32 H9 M55 32 H61 M11.5 11.5 L16 16 M48 48 L52.5 52.5 M52.5 11.5 L48 16 M16 48 L11.5 52.5" stroke="#FFB23E" stroke-width="4" stroke-linecap="round"></path>
+      </svg>
+    </header>
+
+    <div class="flex flex-col gap-2.5">
+      @for (r of rows(); track r.index) {
+        <label class="box-border flex min-h-20 items-center justify-between gap-3 rounded-2xl bg-paper py-2 pr-2.5 pl-4.5">
+          <span class="min-w-0">
+            <span class="block text-[23px] font-extrabold">{{ r.name }}</span>
+            <span class="block text-[17px] text-dusk">{{ r.sum }}</span>
+            @if (r.note) {
+              <span class="block text-[17px] font-extrabold text-alert">{{ r.note }}</span>
+            }
+          </span>
+          <input
+            #pts
+            type="text"
+            inputmode="numeric"
+            [attr.aria-label]="'Kruki w tej rundzie: ' + r.name"
+            placeholder="–"
+            [value]="r.value"
+            (input)="onPoints(r.index, pts)"
+            autocomplete="off"
+            class="box-border h-15 w-22 flex-none rounded-xl border-2 border-steel-dark bg-white text-center text-[30px] font-extrabold text-night outline-none focus:border-night"
+          />
+        </label>
+      }
+    </div>
+
+    <div class="mt-auto flex flex-col gap-2">
+      @if (store.missingCount() > 0) {
+        <p class="m-0 text-center text-dusk">Brakuje wyników: {{ store.missingCount() }}</p>
+      }
+      <button
+        type="button"
+        (click)="store.commitRound()"
+        [disabled]="store.missingCount() > 0"
+        class="h-16 cursor-pointer rounded-2xl bg-night text-[21px] font-extrabold text-white disabled:cursor-not-allowed disabled:bg-dawn-muted disabled:text-dusk-muted"
+      >
+        {{ store.endsGame() ? 'Sprawdź i zakończ grę' : 'Sprawdź i następna runda' }}
+      </button>
+      <button type="button" (click)="store.backToRound()" class="h-11 cursor-pointer text-[17px] font-medium text-night underline">
+        Wróć do rundy
+      </button>
+    </div>
+  </main>
+</div>
