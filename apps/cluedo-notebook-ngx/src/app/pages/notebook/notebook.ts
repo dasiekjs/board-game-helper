@@ -9,6 +9,7 @@ import { AddPlayer } from '../../components/add-player/add-player';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {MatBottomSheet} from "@angular/material/bottom-sheet";
 import {PreviewData} from "../../components/preview-data/preview-data";
+import {BackButton} from '../../components/back-button/back-button';
 
 @Component({
   selector: 'clu-dream-notebook',
@@ -25,6 +26,7 @@ import {PreviewData} from "../../components/preview-data/preview-data";
     ItemsTable,
     MatIconButton,
     MatButton,
+    BackButton,
   ],
   templateUrl: './notebook.html',
   changeDetection: ChangeDetectionStrategy.Eager,

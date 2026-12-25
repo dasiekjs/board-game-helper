@@ -1,6 +1,23 @@
 {
   "title": "Notatnik Cluedo",
   "description": "Notatnik do gry Cluedo z 2012 roku",
+  "page-titles": {
+    "game-selector": "Wybór gry",
+    "classic": "Wersja klasyczna",
+    "junior": "Junior – Zagadka z laboratorium przyrodniczego"
+  },
+  "game-selector": {
+    "title": "Wybierz wersję gry",
+    "games": {
+      "classic": {
+        "title": "Wersja klasyczna"
+      },
+      "junior": {
+        "title": "Junior",
+        "subtitle": "Zagadka z laboratorium przyrodniczego"
+      }
+    }
+  },
   "actions": {
     "add-player": "Dodaj gracza",
     "reset": {
@@ -8,6 +25,13 @@
     },
     "resetWithoutPlayers": {
       "message": "Czy na pewno chcesz zresetować grę (bez resetowania graczy)?"
+    },
+    "back": {
+      "label": "Powrót do wyboru gry",
+      "title": "Powrót do wyboru gry",
+      "message": "Czy na pewno chcesz wrócić do wyboru gry? Twoje notatki zostaną zachowane.",
+      "confirm": "Powróć",
+      "cancel": "Anuluj"
     }
   },
   "add-player": {
@@ -60,6 +84,47 @@
         "office": "Gabinet",
         "hall": "Hol",
         "living_room": "Salon"
+      }
+    },
+    "junior": {
+      "titles": {
+        "who": "Kto",
+        "where": "Gdzie",
+        "furniture": "Meble",
+        "what": "Co"
+      },
+      "who": {
+        "scarlet": "Scarlet",
+        "mustard": "Mustard",
+        "green": "Green",
+        "white": "White",
+        "plum": "Plum",
+        "peacock": "Peacock"
+      },
+      "where": {
+        "music": "Muzyka",
+        "canteen": "Stołówka",
+        "science": "Przyroda",
+        "art": "Plastyka",
+        "gym": "Gimnastyka",
+        "library": "Biblioteka"
+      },
+      "furniture": {
+        "music_stand": "Stojak na nuty",
+        "chair": "Krzesło",
+        "blackboard": "Tablica",
+        "painting": "Obraz",
+        "bookcase": "Szafka z książkami",
+        "desk": "Biurko"
+      },
+      "what": {
+        "glue": "Klej",
+        "glitter": "Brokat",
+        "paint": "Farba",
+        "slime": "Slime",
+        "soap": "Mydło",
+        "milk": "Mleko",
+        "sand": "Piasek"
       }
     }
   }

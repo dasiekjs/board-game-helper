@@ -1,0 +1,24 @@
+@reference "tailwindcss";
+
+.game-tiles {
+  @apply grid grid-cols-1 sm:grid-cols-2 gap-4;
+}
+
+.game-tile {
+  @apply flex flex-col items-center justify-center gap-2 text-center min-h-40 px-6 py-8 rounded-2xl
+    bg-[#211214] cursor-pointer transition-colors;
+  border: 2px solid #990000;
+}
+
+.game-tile:hover,
+.game-tile:focus-visible {
+  @apply bg-[#312224];
+}
+
+.game-tile-title {
+  @apply text-lg font-bold;
+}
+
+.game-tile-subtitle {
+  @apply text-sm text-gray-400;
+}

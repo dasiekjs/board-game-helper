@@ -1,0 +1,13 @@
+@use '@angular/material' as mat;
+
+.confirm-dialog-button {
+  @include mat.button-overrides((
+    text-label-text-color: #E0E0E0,
+  ));
+}
+
+.confirm-dialog-accept {
+  @include mat.button-overrides((
+    text-label-text-color: #ff6666,
+  ));
+}

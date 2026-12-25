@@ -1,0 +1,38 @@
+{
+  "title": "Cluedo Junior",
+  "definition": {
+    "who": [
+      "scarlet",
+      "mustard",
+      "green",
+      "white",
+      "plum",
+      "peacock"
+    ],
+    "where": [
+      "music",
+      "canteen",
+      "science",
+      "art",
+      "gym",
+      "library"
+    ],
+    "furniture": [
+      "music_stand",
+      "chair",
+      "blackboard",
+      "painting",
+      "bookcase",
+      "desk"
+    ],
+    "what": [
+      "glue",
+      "glitter",
+      "paint",
+      "slime",
+      "soap",
+      "milk",
+      "sand"
+    ]
+  }
+}

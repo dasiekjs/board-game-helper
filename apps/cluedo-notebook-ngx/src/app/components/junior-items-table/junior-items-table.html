@@ -1,0 +1,21 @@
+<table class="items-table">
+  <tbody>
+    @for (element of elements(); track element) {
+      @let marked = isMarked(element);
+      <tr class="items-table-row" [class.marked]="marked" (click)="toggle(element)">
+        <td class="items-table-row-label">
+          {{ ('definition.junior.' + category() + '.' + element) | transloco }}
+        </td>
+        <td class="items-table-row-mark">
+          <div class="selected-icon">
+            @if (marked) {
+              <svg lucideX></svg>
+            } @else {
+              <svg lucideDot color="#990000"></svg>
+            }
+          </div>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
